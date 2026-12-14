@@ -181,6 +181,7 @@
         <p class="seek" data-i18n="seek"></p>
         <div class="actions">
           <a class="btn primary" href="#projekty" data-i18n="seeProjects"></a>
+          <a class="btn mail" href="#kontakt" data-i18n="writeMe"></a>
           <a class="btn" href="https://github.com/vlad007vak">GitHub</a>
         </div>
       </div>
@@ -208,7 +209,7 @@
   </main>
 
   <footer>
-    <span><span data-i18n="contact"></span> <a href="https://github.com/vlad007vak">github.com/vlad007vak</a></span>
+    <span id="kontakt"><span data-i18n="contact"></span> <a class="mail" id="mail-text" href="#kontakt"></a>, <a href="https://github.com/vlad007vak">github.com/vlad007vak</a></span>
     <span id="updated"></span>
   </footer>
 </div>
@@ -230,6 +231,7 @@
       also: "Także:",
       alsoList: "C++ i Qt6, Python (uczenie maszynowe na studiach), PowerShell, UML",
       contact: "Kontakt:",
+      writeMe: "Napisz do mnie",
       updated: "Aktualizacja",
       passed: "zaliczone",
       failed: "0 błędów",
@@ -254,6 +256,7 @@
       also: "Also:",
       alsoList: "C++ and Qt6, Python (machine learning at university), PowerShell, UML",
       contact: "Contact:",
+      writeMe: "Email me",
       updated: "Updated",
       passed: "passed",
       failed: "0 failed",
@@ -320,6 +323,11 @@
     document.getElementById("updated").textContent = `${t.updated}: ${D.updated}`;
     try { localStorage.setItem("lang", lang); } catch (e) {}
   }
+
+  // Email składany w JS — mniej spamu od botów
+  const mail = ["vakulavladislav2007", "gmail.com"].join("@");
+  document.querySelectorAll("a.mail").forEach(a => { a.href = "mailto:" + mail; });
+  document.getElementById("mail-text").textContent = mail;
 
   // Język: zapisany wybór, potem język przeglądarki
   let start = "en";

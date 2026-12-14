@@ -1,6 +1,6 @@
 // Dane portfolio — edytowane przez agenta w cotygodniowym przeglądzie
 window.PORTFOLIO = {
-  updated: "2026-12-06",
+  updated: "2026-12-14",
   projects: [
     {
       id: "grafikon",
