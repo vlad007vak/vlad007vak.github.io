@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vladyslav Vakula — C# / .NET</title>
+<meta name="description" content="Portfolio Vladyslava Vakuli: aplikacje desktopowe i backend w C# / .NET, projekty z testami automatycznymi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF1F6;
+    --surface: #FFFFFF;
+    --ink: #1B1F3B;
+    --muted: #596079;
+    --line: #D3D9E5;
+    --accent: #5B3FD9;
+    --pass: #1E7F4A;
+    --console: #1B1F3B;
+    --console-ink: #DCE0F2;
+    --console-dim: #8D93B4;
+    --console-pass: #6FD49C;
+    --chip: #E3E7F2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11132A;
+      --surface: #1A1D39;
+      --ink: #E7E9F4;
+      --muted: #A3A9C4;
+      --line: #2D3156;
+      --accent: #A898FF;
+      --pass: #5CCB91;
+      --console: #0B0D20;
+      --console-ink: #DCE0F2;
+      --console-dim: #7F86AA;
+      --console-pass: #6FD49C;
+      --chip: #242849;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11132A; --surface: #1A1D39; --ink: #E7E9F4; --muted: #A3A9C4; --line: #2D3156;
+    --accent: #A898FF; --pass: #5CCB91; --console: #0B0D20; --console-ink: #DCE0F2;
+    --console-dim: #7F86AA; --console-pass: #6FD49C; --chip: #242849;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Onest", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nagłówek */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+  .top .who { font-weight: 700; letter-spacing: -0.01em; }
+  .lang { display: flex; gap: 2px; background: var(--chip); padding: 3px; border-radius: 999px; }
+  .lang button {
+    font: inherit; font-size: 14px; font-weight: 500; border: 0; cursor: pointer;
+    background: transparent; color: var(--muted); padding: 4px 12px; border-radius: 999px;
+  }
+  .lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center;
+    padding: 56px 0 88px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 7vw, 76px); line-height: 0.98; letter-spacing: -0.035em;
+    font-weight: 800; margin: 0 0 18px;
+  }
+  .hero .role { font-size: 22px; font-weight: 500; margin: 0 0 18px; color: var(--ink); }
+  .hero p { margin: 0 0 14px; color: var(--muted); max-width: 34em; }
+  .hero .seek { color: var(--ink); font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 500; font-size: 16px;
+    padding: 11px 20px; border-radius: 10px; border: 1.5px solid var(--ink); color: var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+
+  /* Konsola z testami — jedyny mocny akcent strony */
+  .console {
+    background: var(--console); color: var(--console-ink); border-radius: 14px;
+    padding: 22px 24px 20px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14.5px;
+    line-height: 1.75; box-shadow: 0 30px 60px -30px rgba(27, 31, 59, 0.55);
+  }
+  .console .cmd { color: var(--console-dim); margin-bottom: 8px; }
+  .console .cmd b { color: var(--console-ink); font-weight: 500; }
+  .console .row { display: flex; justify-content: space-between; gap: 16px; }
+  .console .ok { color: var(--console-pass); }
+  .console .sum { border-top: 1px solid rgba(220, 224, 242, 0.15); margin-top: 10px; padding-top: 10px; }
+  .console .row, .console .sum { opacity: 1; }
+  .console-cap { font-size: 14px; color: var(--muted); margin: 12px 4px 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .console.run .row, .console.run .sum { opacity: 0; animation: line 0.01s forwards; }
+    @keyframes line { to { opacity: 1; } }
+  }
+
+  /* Sekcje */
+  section { padding: 0 0 96px; }
+  h2 { font-size: 34px; letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 36px; font-weight: 800; }
+
+  /* Projekty — lista wierszy, nie siatka kart */
+  .projects { border-top: 2px solid var(--ink); }
+  .project {
+    display: grid; grid-template-columns: 200px 1fr; gap: 40px;
+    padding: 36px 0 40px; border-bottom: 1px solid var(--line);
+  }
+  .meta { font-size: 15px; color: var(--muted); }
+  .meta .year { color: var(--ink); font-weight: 500; }
+  .meta .tests { margin-top: 14px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--pass); }
+  .project h3 { font-size: 25px; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 12px; font-weight: 700; }
+  .project.featured h3 { font-size: clamp(28px, 3.6vw, 36px); letter-spacing: -0.025em; }
+  .project .desc { margin: 0 0 16px; max-width: 40em; }
+  .project ul { margin: 0 0 18px; padding-left: 1.1em; max-width: 42em; }
+  .project li { margin-bottom: 6px; }
+  .project li::marker { color: var(--accent); }
+  .project .note { font-size: 15px; color: var(--muted); margin: 0 0 16px; }
+  .project .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .project .stack li { background: var(--chip); border-radius: 6px; padding: 3px 9px; font-size: 14px; margin: 0; }
+  .links { margin-top: 16px; font-weight: 500; }
+
+  /* Jak pracuję — to naprawdę sekwencja, więc numery */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li { padding: 0 24px 0 0; counter-increment: step; }
+  .steps li::before {
+    content: counter(step); display: block; font-weight: 800; font-size: 44px; line-height: 1;
+    color: var(--accent); margin-bottom: 14px; letter-spacing: -0.03em;
+  }
+  .steps h3 { font-size: 19px; margin: 0 0 8px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .stackline { max-width: 46em; margin: 0 0 10px; }
+  .stackline b { font-weight: 700; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 28px 0 64px; }
+    .project { grid-template-columns: 1fr; gap: 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .meta .tests { margin-top: 0; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 32px 0; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    body { font-size: 16px; }
+    .steps { grid-template-columns: 1fr; }
+    .console { font-size: 13px; padding: 18px 16px; }
+    h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="who">Vladyslav Vakula</span>
+    <div class="lang" role="group" aria-label="Język / Language">
+      <button type="button" data-set-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Vladyslav Vakula</h1>
+        <p class="role" data-i18n="role"></p>
+        <p data-i18n="intro"></p>
+        <p class="seek" data-i18n="seek"></p>
+        <div class="actions">
+          <a class="btn primary" href="#projekty" data-i18n="seeProjects"></a>
+          <a class="btn" href="https://github.com/vlad007vak">GitHub</a>
+        </div>
+      </div>
+      <div>
+        <div class="console run" id="console" aria-describedby="console-cap"></div>
+        <p class="console-cap" id="console-cap" data-i18n="consoleCap"></p>
+      </div>
+    </div>
+
+    <section id="projekty" aria-labelledby="h-projects">
+      <h2 id="h-projects" data-i18n="projects"></h2>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <section aria-labelledby="h-how">
+      <h2 id="h-how" data-i18n="how"></h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section aria-labelledby="h-stack">
+      <h2 id="h-stack" data-i18n="stack"></h2>
+      <p class="stackline"><b data-i18n="daily"></b> C#, .NET 8–10, ASP.NET Core Web API, EF Core, SQL Server, WPF, .NET MAUI, SignalR, QuestPDF, xUnit, git</p>
+      <p class="stackline"><b data-i18n="also"></b> <span data-i18n="alsoList"></span></p>
+    </section>
+  </main>
+
+  <footer>
+    <span><span data-i18n="contact"></span> <a href="https://github.com/vlad007vak">github.com/vlad007vak</a></span>
+    <span id="updated"></span>
+  </footer>
+</div>
+
+<script src="projekty.js"></script>
+<script>
+  // Teksty statyczne PL/EN
+  const T = {
+    pl: {
+      role: "Programista C# / .NET",
+      intro: "Studiuję informatykę na Politechnice Koszalińskiej (studia inżynierskie). Buduję aplikacje desktopowe i backend w .NET, od specyfikacji, przez testy, do działającego programu.",
+      seek: "Szukam pracy lub stażu jako programista: Poznań albo zdalnie.",
+      seeProjects: "Zobacz projekty",
+      consoleCap: "Testy automatyczne w moich projektach, ostatnie przebiegi na głównych gałęziach.",
+      projects: "Projekty",
+      how: "Jak pracuję",
+      stack: "Technologie",
+      daily: "Na co dzień:",
+      also: "Także:",
+      alsoList: "C++ i Qt6, Python (uczenie maszynowe na studiach), PowerShell, UML",
+      contact: "Kontakt:",
+      updated: "Aktualizacja",
+      passed: "zaliczone",
+      failed: "0 błędów",
+      total: "razem",
+      steps: [
+        ["Specyfikacja", "Cel, granice i kryteria gotowości z numerami, zanim powstanie pierwsza linijka kodu."],
+        ["Testy przed kodem", "Każdy test jest przypisany do kryterium. Najpierw muszą być czerwone."],
+        ["Kod z asystentem AI", "Piszę z Claude Code, każda część w osobnej gałęzi git."],
+        ["Odbiór", "Scalam do main dopiero, gdy wszystkie testy są zielone i sprawdzę program ręcznie."]
+      ]
+    },
+    en: {
+      role: "C# / .NET developer",
+      intro: "Computer Science student at Koszalin University of Technology (BEng). I build desktop apps and backends in .NET, from the spec, through tests, to working software.",
+      seek: "Looking for a developer job or internship: Poznań or remote.",
+      seeProjects: "See projects",
+      consoleCap: "Automated tests in my projects, latest runs on the main branches.",
+      projects: "Projects",
+      how: "How I work",
+      stack: "Tech stack",
+      daily: "Day to day:",
+      also: "Also:",
+      alsoList: "C++ and Qt6, Python (machine learning at university), PowerShell, UML",
+      contact: "Contact:",
+      updated: "Updated",
+      passed: "passed",
+      failed: "0 failed",
+      total: "total",
+      steps: [
+        ["Spec", "Goal, scope and numbered acceptance criteria before the first line of code."],
+        ["Tests before code", "Every test maps to a criterion. They have to fail first."],
+        ["Code with an AI assistant", "I write with Claude Code, each part on its own git branch."],
+        ["Acceptance", "I merge to main only when every test is green and I have checked the app by hand."]
+      ]
+    }
+  };
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const D = window.PORTFOLIO;
+
+  function renderConsole(lang, animate) {
+    const t = T[lang];
+    const withTests = D.projects.filter(p => p.tests);
+    const total = withTests.reduce((s, p) => s + p.tests, 0);
+    const el = document.getElementById("console");
+    let html = '<div class="cmd">&gt; <b>dotnet test</b></div>';
+    withTests.forEach((p, i) => {
+      html += `<div class="row" style="animation-delay:${0.25 + i * 0.22}s"><span>${esc(p.testsLabel)}</span><span class="ok">✓ ${p.tests} ${t.passed}</span></div>`;
+    });
+    html += `<div class="row sum" style="animation-delay:${0.25 + withTests.length * 0.22 + 0.2}s"><span>${t.total}</span><span class="ok">${total} ${t.passed}, ${t.failed}</span></div>`;
+    el.innerHTML = html;
+    el.classList.toggle("run", animate);
+  }
+
+  function renderProjects(lang) {
+    const t = T[lang];
+    document.getElementById("projects").innerHTML = D.projects.map(p => `
+      <article class="project${p.featured ? " featured" : ""}" id="p-${esc(p.id)}">
+        <div class="meta">
+          <div class="year">${esc(p.year)}</div>
+          <div>${esc(p.status[lang])}</div>
+          ${p.tests ? `<div class="tests">✓ ${p.tests} ${t.passed}</div>` : ""}
+        </div>
+        <div>
+          <h3>${esc(p.title[lang])}</h3>
+          <p class="desc">${esc(p.desc[lang])}</p>
+          <ul>${p.points[lang].map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          ${p.note ? `<p class="note">${esc(p.note[lang])}</p>` : ""}
+          <ul class="stack" aria-label="Stack">${p.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+          ${p.links.length ? `<div class="links">${p.links.map(l => `<a href="${esc(l.url)}">${esc(l.label[lang])}</a>`).join(" ")}</div>` : ""}
+        </div>
+      </article>`).join("");
+  }
+
+  function renderSteps(lang) {
+    document.getElementById("steps").innerHTML = T[lang].steps
+      .map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
+  }
+
+  function setLang(lang, animate) {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+    renderConsole(lang, animate);
+    renderProjects(lang);
+    renderSteps(lang);
+    document.getElementById("updated").textContent = `${t.updated}: ${D.updated}`;
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  // Język: zapisany wybór, potem język przeglądarki
+  let start = "en";
+  try { start = localStorage.getItem("lang") || ""; } catch (e) { start = ""; }
+  if (start !== "pl" && start !== "en") start = (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+  setLang(start, true);
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang, false)));
+</script>
+</body>
+</html>
