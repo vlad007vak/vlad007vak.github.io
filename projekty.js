@@ -1,6 +1,6 @@
 // Dane portfolio — edytowane przez agenta w cotygodniowym przeglądzie
 window.PORTFOLIO = {
-  updated: "2026-12-14",
+  updated: "2026-12-20",
   projects: [
     {
       id: "grafikon",
@@ -32,7 +32,7 @@ window.PORTFOLIO = {
     },
     {
       id: "ss552",
-      tests: 693,
+      tests: 820,
       testsLabel: "SS-552",
       year: "2026",
       status: { pl: "Działa, rozwijany", en: "Working, in development" },
@@ -47,17 +47,19 @@ window.PORTFOLIO = {
           "Windows Core Audio przez COM, w tym IPolicyConfig: zmiana domyślnych urządzeń i ikony reagujące na zdarzenia systemu",
           "Generator profilu: 5 stron i 50 ikon rysowanych skryptem z jednego zestawu glifów",
           "Cooler Boost laptopa MSI bez okna UAC: zapis bitu w kontrolerze EC przez WMI (MSI_ACPI), pomocnik uruchamiany zadaniem Harmonogramu z najwyższymi uprawnieniami, plik chroniony ACL przed podmianą",
-          "693 testy automatyczne; 7 części, każda w osobnej gałęzi git, testy pisane przed kodem, scalanie dopiero po testach"
+          "Bateria słuchawek i myszy na jednym klawiszu: raporty HID myszy Razer (protokół z OpenRazer, suma kontrolna, tylko odczyt) i HeadsetControl; minimalizacja okien z prawami administratora przez WM_SYSCOMMAND (UIPI)",
+          "820 testów automatycznych; 8 części, każda w osobnej gałęzi git, testy pisane przed kodem, scalanie dopiero po testach"
         ],
         en: [
           "Stream Station plugin over WebSocket; I mapped the device's undocumented events with my own probe (403 recorded events)",
           "Windows Core Audio via COM, including IPolicyConfig: switching default devices and icons that react to system events",
           "Profile generator: 5 pages and 50 icons drawn by a script from one glyph set",
           "MSI laptop Cooler Boost without a UAC prompt: writing a bit in the EC controller via WMI (MSI_ACPI), a helper started by a Task Scheduler task with highest privileges, its file protected by ACL against tampering",
-          "693 automated tests; 7 parts, each on its own git branch, tests written before code, merged only after tests pass"
+          "Headset and mouse battery on one key: Razer mouse HID feature reports (OpenRazer protocol, checksum, read-only) and HeadsetControl; minimising elevated windows via WM_SYSCOMMAND (UIPI)",
+          "820 automated tests; 8 parts, each on its own git branch, tests written before code, merged only after tests pass"
         ]
       },
-      stack: ["C#", ".NET", "WebSocket", "Core Audio (COM)", "WMI", "NVML", "Open-Meteo", "PowerShell"],
+      stack: ["C#", ".NET", "WebSocket", "Core Audio (COM)", "WMI", "HID", "NVML", "Open-Meteo", "PowerShell"],
       links: []
     },
     {
