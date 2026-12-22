@@ -1,6 +1,6 @@
 // Dane portfolio — edytowane przez agenta w cotygodniowym przeglądzie
 window.PORTFOLIO = {
-  updated: "2026-12-20",
+  updated: "2026-12-22",
   projects: [
     {
       id: "grafikon",
@@ -60,7 +60,7 @@ window.PORTFOLIO = {
         ]
       },
       stack: ["C#", ".NET", "WebSocket", "Core Audio (COM)", "WMI", "HID", "NVML", "Open-Meteo", "PowerShell"],
-      links: []
+      links: [{ label: { pl: "Kod na GitHubie", en: "Code on GitHub" }, url: "https://github.com/vlad007vak/StreamDeck-SS552" }]
     },
     {
       id: "chesttally",
@@ -87,7 +87,7 @@ window.PORTFOLIO = {
       },
       note: { pl: "Oryginalny projekt: LED-N, licencja MIT.", en: "Original project by LED-N, MIT licence." },
       stack: ["C#", ".NET 10", "xUnit"],
-      links: []
+      links: [{ label: { pl: "Kod na GitHubie", en: "Code on GitHub" }, url: "https://github.com/vlad007vak/ChestTally" }, { label: { pl: "Oryginał LED-N", en: "LED-N original" }, url: "https://github.com/LED-N/Fortnite-ChestCounter" }]
     },
     {
       id: "kalkulator",
@@ -111,7 +111,7 @@ window.PORTFOLIO = {
         ]
       },
       stack: ["C#", ".NET 8", "WPF"],
-      links: []
+      links: [{ label: { pl: "Kod na GitHubie", en: "Code on GitHub" }, url: "https://github.com/vlad007vak/Kalkulator" }]
     },
     {
       id: "financat",
