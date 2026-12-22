@@ -103,11 +103,11 @@ window.PORTFOLIO = {
       points: {
         pl: [
           "Logika obliczeń w osobnym rdzeniu bez WPF, pokrytym 209 testami",
-          "Własny tokenizer i parser wyrażeń (bez bibliotek), sześć trybów w jednej aplikacji, 17 ukrytych żartów"
+          "Własny tokenizer i parser wyrażeń (bez bibliotek), siedem trybów w jednej aplikacji, 17 ukrytych żartów"
         ],
         en: [
           "Calculation logic in a separate core without WPF, covered by 209 tests",
-          "Hand-written expression tokenizer and parser (no libraries), six modes in one app, 17 hidden easter eggs"
+          "Hand-written expression tokenizer and parser (no libraries), seven modes in one app, 17 hidden easter eggs"
         ]
       },
       stack: ["C#", ".NET 8", "WPF"],
