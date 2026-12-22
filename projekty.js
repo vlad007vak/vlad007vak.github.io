@@ -91,7 +91,7 @@ window.PORTFOLIO = {
     },
     {
       id: "kalkulator",
-      tests: 171,
+      tests: 209,
       testsLabel: "Kalkulator",
       year: "2026",
       status: { pl: "Gotowy, wersja 1.0", en: "Done, version 1.0" },
@@ -102,12 +102,12 @@ window.PORTFOLIO = {
       },
       points: {
         pl: [
-          "Logika obliczeń w osobnym rdzeniu pokrytym 171 testami",
-          "Gotowy plik wykonywalny, sześć trybów w jednej aplikacji"
+          "Logika obliczeń w osobnym rdzeniu bez WPF, pokrytym 209 testami",
+          "Własny tokenizer i parser wyrażeń (bez bibliotek), sześć trybów w jednej aplikacji, 17 ukrytych żartów"
         ],
         en: [
-          "Calculation logic in a separate core covered by 171 tests",
-          "Ready-to-run executable, six modes in one app"
+          "Calculation logic in a separate core without WPF, covered by 209 tests",
+          "Hand-written expression tokenizer and parser (no libraries), six modes in one app, 17 hidden easter eggs"
         ]
       },
       stack: ["C#", ".NET 8", "WPF"],
